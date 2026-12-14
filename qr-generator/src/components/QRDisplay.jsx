@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { QRCodeSVG, QRCodeCanvas } from 'qrcode.react';
+import { QRCodeCanvas } from 'qrcode.react';
 import { Download, QrCode as QrIcon } from 'lucide-react';
 import { useRef } from 'react';
 
@@ -49,7 +49,7 @@ export function QRDisplay({ value }) {
                 bgColor={"#ffffff"}
                 fgColor={"#111827"}
                 level={"H"}
-                includeMargin={false}
+                includeMargin={true}
                 className="rounded-lg"
               />
             </motion.div>
@@ -72,6 +72,7 @@ export function QRDisplay({ value }) {
       <AnimatePresence>
         {hasValue && (
           <motion.button
+            type="button"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}

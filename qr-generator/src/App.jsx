@@ -27,7 +27,7 @@ function App() {
         <div className="mt-8 bg-white/80 backdrop-blur-xl py-10 px-8 shadow-2xl shadow-gray-200/50 rounded-3xl border border-white">
           <div className="space-y-8">
             <div className="space-y-2">
-              <label className="block text-sm font-semibold text-gray-700 ml-1">
+              <label htmlFor="qr-input" className="block text-sm font-semibold text-gray-700 ml-1">
                 Content
               </label>
               <QRInput value={inputValue} onChange={setInputValue} />

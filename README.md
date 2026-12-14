@@ -1,70 +1,75 @@
 # QR Code Generator
 
-A modern, responsive, and highly interactive QR Code Generator built with React, Vite, and Tailwind CSS. The application allows users to generate and download high-quality QR codes instantly.
+A client-side QR Code Generator built with React 19, Vite, and Tailwind CSS v4 that encodes URLs or arbitrary text locally in the browser and exports quiet-zone PNG images.
 
-## 🚀 Features
+**Live Demo:** [https://rishav-raj-genx.github.io/QR-Generator/](https://rishav-raj-genx.github.io/QR-Generator/)
 
-- **Dynamic Rendering:** The QR code updates in real-time as you type.
-- **Beautiful UI/UX:** Clean, minimalist design with a soft gradient background, powered by Tailwind CSS v4.
-- **Micro-interactions:** Smooth animations and transitions using Framer Motion (fade-in, scale-up, hover states).
-- **Download Functionality:** Allows users to download the generated QR code directly to their device as a high-quality PNG.
-- **Input Validation:** Automatically strips leading and trailing whitespaces before rendering the QR code.
-- **Fully Responsive:** Layout designed to stack cleanly on mobile devices and scale up for desktops.
-- **SEO Optimized:** Implements standard HTML semantic tags and metadata.
+## Features
 
-## 🛠 Tech Stack
+- **Real-Time Generation:** Updates the QR canvas dynamically as you type, trimming leading and trailing whitespace automatically.
+- **Scannable PNG Download:** Exports high-error-correction (`H` level) QR codes with a quiet-zone margin directly as `qr-code.png`.
+- **Responsive Glassmorphic UI:** Soft gradient backdrop styled with Tailwind CSS v4 utilities and Framer Motion transitions.
+- **Privacy-Preserving:** Performs all QR encoding client-side in the browser with no backend API calls.
 
-- **Framework:** React 19 (Initialized via Vite)
-- **Styling:** Tailwind CSS (v4)
-- **Animations:** Framer Motion
-- **Icons:** Lucide React
-- **QR Code Generation:** qrcode.react
-- **Package Manager:** pnpm
+## Tech Stack
 
-## 📦 Installation & Setup
+- React 19 + Vite 8
+- Tailwind CSS v4 (`@tailwindcss/vite`)
+- Framer Motion (`framer-motion`)
+- `qrcode.react` & `lucide-react`
+- Linting via `oxlint` and package management via `pnpm`
 
-1. **Clone the repository** (if you haven't already):
+## Getting Started
+
+1. Clone the repository and enter the application directory:
    ```bash
    git clone https://github.com/rishav-raj-genx/QR-Generator.git
    cd QR-Generator/qr-generator
    ```
 
-2. **Install dependencies:**
-   Make sure you have `pnpm` installed. Then run:
+2. Install dependencies:
    ```bash
    pnpm install
    ```
 
-3. **Start the Development Server:**
+3. Start the local development server:
    ```bash
-   pnpm run dev
+   pnpm dev
    ```
-   The application will be running at `http://localhost:5173/`.
+   The application runs at `http://localhost:5173/QR-Generator/`.
 
-## 🏗 Build for Production
+4. Run linting and production build:
+   ```bash
+   pnpm lint
+   pnpm build
+   ```
 
-To create an optimized production build, run:
+## Project Structure
 
-```bash
-pnpm run build
+```text
+QR-Generator/
+├── .github/workflows/deploy.yml   # GitHub Pages build & deployment workflow
+├── LICENSE                        # MIT License
+└── qr-generator/
+    ├── public/                    # Favicon and static SVGs
+    ├── src/
+    │   ├── components/
+    │   │   ├── Header.jsx         # Header icon and title
+    │   │   ├── QRDisplay.jsx      # QRCodeCanvas rendering & PNG download handler
+    │   │   └── QRInput.jsx        # Accessible text/URL input field
+    │   ├── App.jsx                # Layout and input state
+    │   ├── index.css              # Tailwind CSS v4 setup
+    │   └── main.jsx               # React root entry point
+    ├── index.html                 # HTML entry document
+    ├── package.json               # Dependencies and scripts
+    └── vite.config.js             # Vite base path and Tailwind plugin config
 ```
 
-This will generate the minified assets inside the `dist` folder.
+## Limitations
 
-## 📁 Project Structure
+- Single static customization preset (fixed foreground `#111827` and background `#ffffff`, `220px` canvas size).
+- No automated unit or component test suite is configured.
 
-```
-qr-generator/
-├── public/               # Public assets
-├── src/
-│   ├── components/       # Reusable UI components
-│   │   ├── Header.jsx    # Application Header with icon
-│   │   ├── QRDisplay.jsx # Renders and animates the QR Code / Handles downloads
-│   │   └── QRInput.jsx   # Input field for typing the URL/Text
-│   ├── App.jsx           # Main layout and state management
-│   ├── index.css         # Tailwind configurations & globals
-│   └── main.jsx          # React initialization
-├── index.html            # Main HTML file with custom fonts (Inter)
-├── vite.config.js        # Vite & Tailwind configurations
-└── package.json          # Project dependencies and scripts
-```
+## License
+
+Licensed under the [MIT License](LICENSE).
